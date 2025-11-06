@@ -20,6 +20,62 @@ O desenvolvimento foi dividido em etapas evolutivas:
 
 ---
 
+## Atores
+
+*   **Usuário da API (Desenvolvedor):** O principal ator do sistema. Pode ser um desenvolvedor, um sistema front-end ou outra aplicação que consome os endpoints da API para gerenciar o catálogo de séries.
+
+---
+
+## Casos de Uso
+
+### 1. Cadastrar uma Nova Série
+
+*   **Ator:** Usuário da API.
+*   **Descrição:** O usuário envia os dados de uma nova série para que seja armazenada de forma persistente no sistema.
+*   **Pré-condições:** O banco de dados deve estar acessível.
+*   **Fluxo Básico:**
+    1.  O usuário envia uma requisição `POST` para `/series` com os dados da série (título, gênero, ano de lançamento, temporadas) no corpo da requisição.
+    2.  O sistema valida os dados recebidos (tipos, regras de negócio como ano > 1900).
+    3.  O sistema verifica se já existe uma série com o mesmo título.
+    4.  O sistema armazena a nova série no banco de dados SQLite.
+    5.  O sistema retorna uma mensagem de sucesso com o status `201 Created`.
+*   **Pós-condição (Sucesso):** A série é permanentemente armazenada no banco de dados.
+*   **Fluxos Alternativos (Erros do Usuário):**
+    *   Se os dados forem inválidos (ex: ano < 1900), o sistema retorna um erro `422 Unprocessable Entity`.
+    *   Se o título já existir, o sistema retorna um erro `409 Conflict`.
+*   **Fluxo de Exceção (Erros de Sistema):**
+    *   Se ocorrer uma falha de comunicação com o banco de dados, o sistema retorna um erro `500 Internal Server Error`.
+
+### 2. Listar Todas as Séries
+
+*   **Ator:** Usuário da API.
+*   **Descrição:** O usuário solicita a lista completa de séries cadastradas.
+*   **Pré-condições:** O banco de dados deve estar acessível.
+*   **Fluxo Básico:**
+    1.  O usuário envia uma requisição `GET` para `/series`.
+    2.  O sistema consulta o banco de dados.
+    3.  O sistema retorna uma lista com todas as séries encontradas e o status `200 OK`. Se não houver séries, retorna uma lista vazia `[]`.
+*   **Pós-condição (Sucesso):** O estado do sistema permanece inalterado.
+*   **Fluxo de Exceção (Erros de Sistema):**
+    *   Se ocorrer uma falha de comunicação com o banco de dados, o sistema retorna um erro `500 Internal Server Error`.
+
+### 3. Buscar uma Série por Título
+
+*   **Ator:** Usuário da API.
+*   **Descrição:** O usuário busca por uma série específica usando seu título.
+*   **Pré-condições:** O banco de dados deve estar acessível.
+*   **Fluxo Básico:**
+    1.  O usuário envia uma requisição `GET` para `/series/{titulo}`, onde `{titulo}` é o nome da série desejada.
+    2.  O sistema busca no banco de dados por uma série com o título correspondente (a busca não diferencia maiúsculas de minúsculas).
+    3.  O sistema retorna os dados da série encontrada com o status `200 OK`.
+*   **Pós-condição (Sucesso):** O estado do sistema permanece inalterado.
+*   **Fluxo Alternativo (Não Encontrado):**
+    *   Se nenhuma série for encontrada, o sistema retorna um erro `404 Not Found`.
+*   **Fluxo de Exceção (Erros de Sistema):**
+    *   Se ocorrer uma falha de comunicação com o banco de dados, o sistema retorna um erro `500 Internal Server Error`.
+
+---
+
 ## Rotas da API
 
 A seguir estão detalhadas as rotas implementadas no projeto.
