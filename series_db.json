@@ -1,0 +1,20 @@
+[
+    {
+        "titulo": "Batman",
+        "genero": "Aventura",
+        "ano_lancamento": 1975,
+        "temporadas": 5
+    },
+    {
+        "titulo": "Shurato",
+        "genero": "Aventura",
+        "ano_lancamento": 1990,
+        "temporadas": 3
+    },
+    {
+        "titulo": "Berserk",
+        "genero": "Aventura",
+        "ano_lancamento": 1988,
+        "temporadas": 5
+    }
+]
